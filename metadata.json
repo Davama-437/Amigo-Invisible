@@ -1,0 +1,6 @@
+{
+  "name": "Sobres TCG",
+  "description": "Juego coleccionable de apertura de sobres estilo TCG con cartas de One Piece y JoJo's Bizarre Adventure, álbumes separados y rarezas con probabilidades.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

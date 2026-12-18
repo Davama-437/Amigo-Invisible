@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Sobres TCG</string>
+    <string name="nav_packs">Sobres</string>
+    <string name="nav_missions">Misiones</string>
+    <string name="nav_albums">Álbumes</string>
+    <string name="nav_profile">Perfil</string>
+</resources>

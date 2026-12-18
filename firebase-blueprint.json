@@ -1,0 +1,184 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Player wallet, pack counters, mission progress, and album metrics.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated user UID."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Collector display name."
+        },
+        "coins": {
+          "type": "integer",
+          "description": "In-game coins used to open packs."
+        },
+        "freePacks": {
+          "type": "integer",
+          "description": "Remaining free pack tokens (starts at 5, +1 per newly unlocked character)."
+        },
+        "packsOpened": {
+          "type": "integer",
+          "description": "Lifetime booster packs opened."
+        },
+        "mixedPacksOpened": {
+          "type": "integer",
+          "description": "Lifetime MIXED booster packs opened."
+        },
+        "onePiecePacksOpened": {
+          "type": "integer",
+          "description": "Lifetime ONE_PIECE booster packs opened."
+        },
+        "jojoPacksOpened": {
+          "type": "integer",
+          "description": "Lifetime JOJO booster packs opened."
+        },
+        "onePieceUniqueCount": {
+          "type": "integer",
+          "description": "Unique cards collected in the One Piece album (0-18)."
+        },
+        "jojoUniqueCount": {
+          "type": "integer",
+          "description": "Unique cards collected in the JoJo's album (0-18)."
+        },
+        "claimedMissions": {
+          "type": "array",
+          "description": "IDs of milestone missions claimed by the player."
+        },
+        "repeatableClaims": {
+          "type": "integer",
+          "description": "Number of times the repeatable pack-opening mission was claimed."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "coins",
+        "freePacks",
+        "packsOpened",
+        "onePieceUniqueCount",
+        "jojoUniqueCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CollectedCard": {
+      "title": "CollectedCard",
+      "description": "An owned collectible card entry in a player's album.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner UID."
+        },
+        "cardId": {
+          "type": "string",
+          "description": "Canonical card identifier (e.g. OP-001 or JJ-001)."
+        },
+        "album": {
+          "type": "string",
+          "enum": ["ONE_PIECE", "JOJO"],
+          "description": "Album franchise identifier."
+        },
+        "rarity": {
+          "type": "string",
+          "enum": ["COMMON", "UNCOMMON", "RARE", "EPIC", "LEGENDARY"],
+          "description": "Card rarity tier."
+        },
+        "count": {
+          "type": "integer",
+          "description": "Total copies owned by the user."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "First obtained timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last pull timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "cardId",
+        "album",
+        "rarity",
+        "count",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PackOpeningRecord": {
+      "title": "PackOpeningRecord",
+      "description": "History entry of a booster pack opening and its 5 pulled cards.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner UID."
+        },
+        "packType": {
+          "type": "string",
+          "enum": ["MIXED", "ONE_PIECE", "JOJO"],
+          "description": "Type of booster pack opened."
+        },
+        "cardIds": {
+          "type": "array",
+          "description": "List of 5 card IDs pulled in the pack."
+        },
+        "coinsEarned": {
+          "type": "integer",
+          "description": "Duplicate bonus coins awarded from this pack."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Pack opening timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "packType",
+        "cardIds",
+        "coinsEarned",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Authenticated collector profile, pack counters, and mission claims."
+    },
+    "/users/{userId}/cards/{cardId}": {
+      "schema": {
+        "$ref": "#/entities/CollectedCard"
+      },
+      "description": "Collected cards for both One Piece and JoJo's albums."
+    },
+    "/users/{userId}/pack_history/{pullId}": {
+      "schema": {
+        "$ref": "#/entities/PackOpeningRecord"
+      },
+      "description": "Log of booster packs opened by the user."
+    }
+  }
+}
